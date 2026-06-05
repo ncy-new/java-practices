@@ -1,0 +1,41 @@
+逻辑
+    1. Runnable实现窗口
+    2. 实现打印的类（共享信息）
+    3. 测试类：创建类，轮流调用
+
+wait\notify\synchronized 的位置和使用
+    1. 逻辑：使用共享对象来控制顺序
+    2. 位置：共享对象就是Printing
+    3. window只负责用Priting，功能 单一，和其他的分别出来
+    4. 不要忘记notifyAll()
+
+Printing 三个按顺序打印：
+    1. 也是Printing控制，WIndow只调用Printing
+    2. 加入变量控制打印，因为有三个按顺序打印，所以boolean不够 可以用int来表示
+    3. 传入的是Printing所以要锁
+
+wait
+    - 只能放while不能放if
+    - 区别：
+        if：1. 检查条件
+            2. 被唤醒后不会再检查条件
+        while：1. 检查条件
+               2. 唤醒后会再检查
+
+共享锁对象
+    1. Printing只能创建一个，因为只有传入一个才能共享相同的信号和对象
+    2. 因此，Printing的数据也只能是控制共享数据的
+
+if vs while：
+
+
+run()
+    - 方法区：尽量只调用方法和控制数量，减少数据的调用
+    - 定义区：定义不共享的信息（线程名字、内容、每个线程独特的判断标准（int等））
+
+Runnable:
+    - 可以创建多个Runnable实现类，因为它的实例不是共享状态和数据
+    - 然后可以创建Thread实例传入Runnable的实现类，之后可以使用Runnable实现类的数据，并且可以不用单继承
+
+notifyAll():
+    放在状态改变之后

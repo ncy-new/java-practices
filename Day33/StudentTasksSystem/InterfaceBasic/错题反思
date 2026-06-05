@@ -1,0 +1,3 @@
+Test：
+    1. List不能实现，因为List是一个接口！
+       只能创建List的实现类ArrayList

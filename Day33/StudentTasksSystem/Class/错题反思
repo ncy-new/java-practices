@@ -1,0 +1,47 @@
+成员内部类
+    1. 成员内部类可以直接访问外部类的private变量
+       因为内部类就在一个大类的里面，不需要传入就可以直接使用类内的private成员
+    2. 这个内部迭代器的功能：
+       - 判断有无内容
+       - 推进list下一个元素
+
+静态内部类
+   1. 静态内部类不依赖外部类对象，静态内部类看不到外部类的实例变量
+
+成员内部类与静态内部类
+   - 成员内部类需要创建：类的一个成员
+      - 创建对象：TaskManager.TaskIterator iterator = manager.new TaskIterator();
+      它是依附于所属的类，以及所属类的实例
+
+   - 静态内部类可以直接根据类访问，不需要实例
+      - 创建对象：Outer.StaticInner inner = new Outer.StaticInner();
+      - 调用方法：TaskManager.TaskUtils.printTaskCount(manager);
+
+循环的语法：
+   - foreach循环中
+      左边的每个元素的种类我经常写错成元素容器的名字
+      for(每个元素的种类 元素暂时名 ： 元素容器){
+      }
+
+遍历器：
+   - List可以for-each的原因：都实现了Iterable
+
+      Iterable
+       ↑
+      Collection
+       ↑
+      List
+       ↑
+      ArrayList / LinkedList / Vector ...
+
+   - 普通类不能遍历，除非实现Iterable<T>
+
+      实现方法：
+         @Override
+         public Iterator<Task> iterator(){
+            return tasks.iterator();
+         }
+         
+         之后在for-each循环直接传入实现了Iterable的大类就行
+         tasks就会被自动遍历
+         因为一个类只能重写一次Iteable的方法!因为它只有一个方法

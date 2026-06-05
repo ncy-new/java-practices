@@ -1,0 +1,37 @@
+
+filter的使用：
+
+类定义：
+
+TaskFilter只有一个抽象方法，是一个接口
+
+    1. filter是一个规则对象
+        定位：if里的语句
+            boolean filter(Task task)
+            filter.filter(task)：判断传入对象是否符合条件
+            判断是否符合
+        for循环的add：符合条件就加入
+
+代码理解：
+    1. 理解函数式接口：只有一个方法的接口
+    2. TaskFilter作为规则对象的使用
+    3. 这段代码的目的：筛选符合条件的Task，所以要把Task放在新的一个List里面
+
+.contains()方法：
+    - 返回boolean
+    - 用在String：是否包含子字符串
+    - 用在List：是否包含元素
+
+匿名内部类 → lambda
+lambda结构：(参数) -> {方法体}
+    1. 首先，匿名内部类在小括号内实现TaskFilter的接口
+    就不需要再创造一个TaskFilter的实现类，然后再创建类的实例、传入filterTasks的方法
+    2. 匿名内部类 → lambda条件：只有一个方法
+    3. 所以方法名等等实现就可以省略
+
+1. 参数类型可推断，可省略
+2. 只有一个参数，可省略括号
+3. 方法体只有一行return，可省略大括号和return
+
+
+    

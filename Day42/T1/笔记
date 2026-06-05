@@ -1,0 +1,3 @@
+run和start的区别：
+    run还是在主线程执行，t.start()是新开线程
+    

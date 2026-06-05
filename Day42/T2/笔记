@@ -1,0 +1,7 @@
+synchronized的位置：
+    1. 不能直接写在类定义上
+    2. 在方法；
+        synchronized方法：锁当前对象
+        static synchronized：类对象
+        第一个使用场景：多个线程传的是同一个对象
+        第二种的使用场景：传的不同的对象

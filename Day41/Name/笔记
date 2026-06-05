@@ -1,0 +1,29 @@
+读后的数据经过处理再写下的处理：
+1. 先创建一个List，把读到的一行行数据存储在List里面。
+2. 之后再进行数据处理。
+3. 最后遍历写出。
+
+数据处理的小技巧：
+1. String[] a = split("")的作用是把一个String以双引号里的作为标记分割开,存储到数组里面
+2. 之后排序会用到到comparator接口，运用排序的方法。
+3. 把字符串改成int的方法：Integer.parseInt(arr[1])
+4. Collections.sort方法后面的lambda表达式传的是排序的方法
+
+Collections.sort(list, (a, b) -> {
+
+    传入的内容第一个是集合，第二个是lambda表达式实现的判断条件。
+    再让我理解理解。。
+
+    String[] arr1 = a.split(",");
+    String[] arr2 = b.split(",");
+
+    int score1 = Integer.parseInt(arr1[1]);
+    int score2 = Integer.parseInt(arr2[1]);
+
+    return score2 - score1;
+});
+
+return的值：升序：后减前。降序：前减后。
+
+Grade:
+    1. 用ArrayList存信息的时候，因为是readline一行一行读，所以存的是String类型

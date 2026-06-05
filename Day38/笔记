@@ -1,0 +1,62 @@
+Arr1
+    强转的时候要先只转sum之后再除，如果先除后强转，那么除后的结果还是整数
+
+Arr2
+    定暂时比较的变量的时候不能定0，要定数组中的任意一个元素
+    原因：如果数组有负数 0就会出错。
+    更优解法：
+    int max = Integer.MIN_VALUE;
+    int max2 = Integer.MIN_VALUE;
+
+    for(int num : arr){
+        if(num > max){
+            max2 = max;
+            max = num;
+        }else if(num > max2 && num != max){
+            max2 = num;
+        }
+    }
+
+Arr3
+    双层循环，往下比就行，因为双层循环就可以让外层所在索引和之后的元素比较
+    然后如果有就直接return直接跳出main方法
+    疑问：break的范围？
+    然后在循环外打印一个无重复，如果有重复就直接跳出方法不会执行到
+
+Arr4
+    双指针:
+
+    int left = 0;
+    int right = arr.length - 1;
+
+    while(left < right){
+        while(left < right && arr[left] % 2 == 1){
+            left++;
+        }
+
+        while(left < right && arr[right] % 2 == 0){
+            right--;
+        }
+
+        int temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+    }
+
+Count
+
+String s = "aabccddd";
+
+int[] count = new int[26];
+
+for(int i = 0; i < s.length(); i++){
+    char c = s.charAt(i);
+    count[c - 'a']++;
+}
+
+for(int i = 0; i < count.length; i++){
+    if(count[i] > 0){
+        System.out.println((char)(i + 'a') + ":" + count[i]);
+    }
+}
+
